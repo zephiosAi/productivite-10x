@@ -2,25 +2,7 @@ const express = require('express');
 const router = express.Router();
 const jwt = require('jsonwebtoken');
 const User = require('../models/userModel');
-
-// Middleware d'authentification
-const authenticate = async (req, res, next) => {
-  try {
-    const token = req.header('Authorization').replace('Bearer ', '');
-    const decoded = jwt.verify(token, process.env.JWT_SECRET);
-    const user = await User.findById(decoded.id);
-
-    if (!user) {
-      throw new Error();
-    }
-
-    req.user = user;
-    req.token = token;
-    next();
-  } catch (error) {
-    res.status(401).send({ error: 'Veuillez vous authentifier.' });
-  }
-};
+const authenticate = require('../middleware/auth');
 
 // Inscription
 router.post('/register', async (req, res) => {

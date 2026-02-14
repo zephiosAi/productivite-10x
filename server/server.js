@@ -18,16 +18,16 @@ const app = express();
 const PORT = process.env.PORT || 5000;
 
 // Middleware
-app.use(helmet()); // Sécurité
-app.use(compression()); // Compression pour améliorer la performance
-app.use(cors()); // Gestion des requêtes cross-origin
-app.use(express.json()); // Parsing JSON
+app.use(helmet());
+app.use(compression());
+app.use(cors({
+  origin: process.env.CLIENT_URL || 'http://localhost:3000',
+  credentials: true
+}));
+app.use(express.json());
 
 // Connexion à MongoDB
-mongoose.connect(process.env.MONGODB_URI, {
-  useNewUrlParser: true,
-  useUnifiedTopology: true,
-})
+mongoose.connect(process.env.MONGODB_URI)
 .then(() => console.log('Connexion à MongoDB établie'))
 .catch(err => console.error('Erreur de connexion à MongoDB:', err));
 
@@ -41,6 +41,12 @@ app.use('/api/performance', performanceRoutes);
 // Route par défaut
 app.get('/', (req, res) => {
   res.send('API Productivité 10X');
+});
+
+// Gestion des erreurs globale
+app.use((err, req, res, next) => {
+  console.error(err.stack);
+  res.status(500).send({ error: 'Erreur interne du serveur.' });
 });
 
 // Démarrage du serveur

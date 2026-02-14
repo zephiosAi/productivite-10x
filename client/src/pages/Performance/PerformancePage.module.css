@@ -1,0 +1,41 @@
+.page { max-width: 1200px; margin: 0 auto; }
+.title { font-size: 1.75rem; font-weight: 700; margin-bottom: 1.5rem; }
+
+.statsGrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-bottom: 1.5rem; }
+.statCard { background: var(--color-surface); border-radius: var(--radius); padding: 1.25rem; box-shadow: var(--shadow); text-align: center; }
+.statValue { font-size: 2rem; font-weight: 700; color: var(--color-primary); }
+.statLabel { font-size: 0.8rem; color: var(--color-text-secondary); margin-top: 0.25rem; }
+
+.chartsGrid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 1.5rem; }
+.chartCard { background: var(--color-surface); border-radius: var(--radius); padding: 1.5rem; box-shadow: var(--shadow); }
+.chartCard h2 { font-size: 1rem; font-weight: 600; margin-bottom: 1rem; }
+.empty { color: var(--color-text-secondary); font-size: 0.85rem; font-style: italic; text-align: center; padding: 2rem; }
+
+.bottomGrid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+
+.trendsCard, .insightsCard { background: var(--color-surface); border-radius: var(--radius); padding: 1.5rem; box-shadow: var(--shadow); }
+.trendsCard h2, .insightsCard h2 { font-size: 1rem; font-weight: 600; margin-bottom: 1rem; }
+
+.trendsList { display: flex; flex-direction: column; gap: 0.75rem; }
+.trendItem { display: flex; justify-content: space-between; align-items: center; padding: 0.5rem 0; border-bottom: 1px solid var(--color-border); }
+.trendItem:last-child { border-bottom: none; }
+.trendLabel { font-size: 0.85rem; color: var(--color-text-secondary); }
+.trendValue { font-size: 0.9rem; font-weight: 600; color: var(--color-primary); }
+
+.insightsList { display: flex; flex-direction: column; gap: 0.75rem; }
+.insight { padding: 0.75rem; border-radius: 6px; border-left: 3px solid; }
+.insight_strength { border-left-color: var(--color-success); background: #f0fdf4; }
+.insight_weakness { border-left-color: var(--color-danger); background: #fef2f2; }
+.insight_opportunity { border-left-color: var(--color-warning); background: #fffbeb; }
+
+.insightHeader { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.3rem; }
+.insightType { font-size: 0.7rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; }
+.insightDate { font-size: 0.7rem; color: var(--color-text-secondary); }
+.insightDesc { font-size: 0.82rem; margin: 0 0 0.25rem; }
+.insightAction { font-size: 0.78rem; color: var(--color-text-secondary); margin: 0; font-style: italic; }
+
+@media (max-width: 768px) {
+  .statsGrid { grid-template-columns: repeat(2, 1fr); }
+  .chartsGrid { grid-template-columns: 1fr; }
+  .bottomGrid { grid-template-columns: 1fr; }
+}
